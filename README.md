@@ -163,7 +163,7 @@ Application configuration:
 - Helm chart: `charts/django-app`
 - Kubernetes namespace: `default`
 
-Application synchronization is managed through Argo CD.
+Jenkins automatically updates the Docker image tag in GitHub. Argo CD detects the Git changes, while application synchronization is performed manually through the Argo CD interface.
 
 ## Django Application
 
@@ -274,9 +274,9 @@ To remove the main infrastructure:
 
     terraform destroy
 
-The Terraform backend is managed separately.
+The Terraform backend is managed separately through `bootstrap/`.
 
-After removing the main infrastructure, empty the versioned S3 state bucket before destroying the backend:
+First, confirm that the main infrastructure has been destroyed successfully. Then remove all object versions and delete markers from the backend S3 bucket. Only after the bucket is empty should the backend resources be destroyed:
 
     terraform -chdir=bootstrap destroy
 
