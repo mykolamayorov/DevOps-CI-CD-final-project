@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: 322405785915.dkr.ecr.eu-north-1.amazonaws.com/final-project-ecr
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8000
+
+config:
+  DJANGO_DEBUG: "False"
+  DJANGO_ALLOWED_HOSTS: "*"
+  POSTGRES_DB: appdb
+  POSTGRES_USER: dbadmin
+  POSTGRES_PORT: "5432"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
